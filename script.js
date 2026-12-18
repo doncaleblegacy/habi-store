@@ -156,11 +156,87 @@ function renderCart(){
     </div>
 
     <button class="btn primary" style="width:100%"
-      onclick="alert('Checkout will be implemented in Phase 2 after the backend and database are configured.')">
+      onclick="openCheckout()">
       Continue to checkout
     </button>
   `;
 }
+
+/* CHECKOUT */
+
+const checkoutOverlay = document.getElementById("checkoutOverlay");
+const checkoutClose = document.getElementById("checkoutClose");
+const checkoutForm = document.getElementById("checkoutForm");
+
+function renderCheckout(){
+  const itemsBox = document.getElementById("checkoutItems");
+  const subtotalBox = document.getElementById("checkoutSubtotal");
+
+  const validItems = cart.filter(item =>
+    products.some(product => product.id === item.id)
+  );
+
+  itemsBox.innerHTML = validItems.map(item => {
+    const product = products.find(p => p.id === item.id);
+    const lineTotal = product.price * item.qty;
+
+    return `
+      <div class="checkout-total">
+        <span>${product.name} × ${item.qty}</span>
+        <strong>${money(lineTotal)}</strong>
+      </div>
+    `;
+  }).join("");
+
+  const subtotal = validItems.reduce((sum,item) => {
+    const product = products.find(p => p.id === item.id);
+    return sum + (product.price * item.qty);
+  }, 0);
+
+  subtotalBox.textContent = money(subtotal);
+}
+
+function openCheckout(){
+  if(!cart.length){
+    alert("Your cart is empty. Please add a product first.");
+    return;
+  }
+
+  renderCheckout();
+
+  document.getElementById("cartOverlay").classList.remove("show");
+
+  checkoutOverlay.classList.add("show");
+  checkoutOverlay.setAttribute("aria-hidden", "false");
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function closeCheckout(){
+  checkoutOverlay.classList.remove("show");
+  checkoutOverlay.setAttribute("aria-hidden", "true");
+}
+
+checkoutClose.addEventListener("click", closeCheckout);
+
+checkoutOverlay.addEventListener("click", event => {
+  if(event.target === checkoutOverlay){
+    closeCheckout();
+  }
+});
+
+checkoutForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  if(!checkoutForm.reportValidity()) return;
+
+  alert(
+    "Checkout preview completed!\n\n" +
+    "Your information has been entered successfully.\n\n" +
+    "No actual order has been submitted or saved. " +
+    "Order processing and payment services are not connected yet."
+  );
+});
 
 /* PRODUCT DETAILS POPUP */
 
@@ -309,6 +385,10 @@ document.addEventListener("keydown", event => {
 
     if(document.getElementById("cartOverlay").classList.contains("show")){
       document.getElementById("cartOverlay").classList.remove("show");
+    }
+
+    if(checkoutOverlay.classList.contains("show")){
+      closeCheckout();
     }
   }
 });
