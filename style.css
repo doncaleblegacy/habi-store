@@ -145,3 +145,139 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     font-size: 29px;
   }
 }
+
+
+/* HABI FLOATING ADMIN LOGIN */
+
+.admin-trigger {
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.admin-trigger:hover {
+  text-decoration: underline;
+}
+
+.admin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(37, 37, 34, .28);
+  backdrop-filter: blur(8px);
+}
+
+.admin-overlay.show {
+  display: flex;
+}
+
+.admin-panel {
+  position: relative;
+  width: min(430px, 100%);
+  padding: 42px 36px;
+  border: 1px solid #ecece7;
+  border-radius: 26px;
+  background: #fafaf8;
+  box-shadow: 12px 12px 32px #0002, -5px -5px 20px #ffffff;
+  animation: adminFloatIn .25s ease-out;
+}
+
+@keyframes adminFloatIn {
+  from { opacity: 0; transform: translateY(15px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.admin-close {
+  position: absolute;
+  top: 15px;
+  right: 17px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #fafaf8;
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  font-size: 22px;
+}
+
+.admin-brand {
+  margin-bottom: 28px;
+  color: var(--ink);
+  font: 600 32px Georgia, serif;
+  letter-spacing: .2em;
+}
+
+.admin-panel h2 {
+  margin: 12px 0 8px;
+  font: 400 34px Georgia, serif;
+}
+
+.admin-panel > p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.admin-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 26px;
+}
+
+.admin-panel label {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-panel input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  outline: none;
+  background: var(--milk);
+  box-shadow: var(--soft);
+  color: var(--ink);
+}
+
+.admin-panel input:focus {
+  border-color: var(--gold);
+}
+
+.admin-submit {
+  margin-top: 12px;
+  padding: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 8px 20px #2525221c;
+  cursor: pointer;
+}
+
+.admin-panel #adminMessage {
+  min-height: 18px;
+  margin: 5px 0 0;
+  color: #9b6b35;
+  font-size: 12px;
+}
+
+@media(max-width:480px) {
+  .admin-panel {
+    padding: 36px 25px;
+  }
+
+  .admin-panel h2 {
+    font-size: 29px;
+  }
+}
