@@ -281,3 +281,128 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     font-size: 29px;
   }
 }
+
+
+/* HABI PRODUCT DETAILS POPUP UPGRADE */
+
+.modal-box{
+  width:min(760px,100%);
+  padding:28px;
+  gap:30px;
+  align-items:center;
+}
+
+.modal-art{
+  min-height:330px;
+  border-radius:18px;
+  background:linear-gradient(145deg,#fafaf8,#efefea);
+  box-shadow:inset 3px 3px 8px #e9e9e4,
+             inset -3px -3px 8px #fff;
+}
+
+.modal-art .mock-item{
+  transform:scale(1.25);
+}
+
+.modal-info{
+  min-width:0;
+}
+
+.modal-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.modal-box h2{
+  font:400 32px/1.2 Georgia,serif;
+  margin:18px 0 12px;
+}
+
+.modal-box p{
+  line-height:1.8;
+  margin:15px 0;
+}
+
+.modal-box .price{
+  font-size:21px;
+  color:var(--ink);
+}
+
+.availability{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:11px;
+  margin:22px 0;
+}
+
+.availability-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--gold);
+}
+
+.modal-quantity{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+
+.quantity-control{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.quantity-control button{
+  width:30px;
+  height:30px;
+  border:0;
+  border-radius:50%;
+  background:var(--milk);
+  box-shadow:var(--shadow);
+  font-size:17px;
+}
+
+.quantity-control span{
+  min-width:15px;
+  text-align:center;
+  font-weight:600;
+}
+
+.modal-box .modal-add{
+  width:100%;
+  margin-top:22px;
+  padding:14px;
+}
+
+@media(max-width:760px){
+  .modal-box{
+    grid-template-columns:1fr;
+    gap:16px;
+    padding:20px;
+    max-height:90vh;
+    overflow-y:auto;
+  }
+
+  .modal-art{
+    min-height:190px;
+  }
+
+  .modal-box h2{
+    font-size:27px;
+    margin:12px 0;
+  }
+
+  .modal-art .mock-item{
+    transform:scale(.95);
+  }
+}
