@@ -1,0 +1,199 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products Management | HABI</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+body{background:#f7f7f5;color:#292929}
+.manager{max-width:1150px;margin:45px auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.top h1{font:38px Georgia;margin:8px 0}
+.top p{color:#888}
+.btn{border:0;border-radius:30px;padding:12px 20px;background:#292929;color:white;cursor:pointer}
+.panel{background:white;padding:25px;border-radius:20px;margin-top:25px;box-shadow:8px 8px 20px #e8e8e5,-8px -8px 20px white}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+label{display:block;font-size:13px;margin-bottom:7px;color:#777}
+input,textarea,select{width:100%;box-sizing:border-box;padding:13px;border:1px solid #e6e3dc;border-radius:12px;background:#fafaf8;font:inherit}
+textarea{min-height:85px;resize:vertical}
+.full{grid-column:1/-1}
+.search{max-width:300px}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #eee;font-size:14px}
+th{color:#888;font-weight:400}
+.small-btn{border:0;background:#f1eee7;border-radius:20px;padding:8px 12px;cursor:pointer;margin:2px}
+.delete{color:#a33}
+.status{color:#9a7b3f;font-size:13px}
+@media(max-width:650px){.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.table-wrap{overflow-x:auto}}
+</style>
+</head>
+<body>
+<main class="manager">
+<header class="top">
+<div>
+<div style="letter-spacing:5px;font-weight:bold">HABI</div>
+<h1>Products Management</h1>
+<p>Add and manage your store products.</p>
+</div>
+<button class="btn" onclick="location.href='dashboard.html'">← Dashboard</button>
+</header>
+
+<section class="panel">
+<h2 id="formTitle">Add New Product</h2>
+<form id="productForm">
+<div class="form-grid">
+<div>
+<label for="name">Product Name</label>
+<input id="name" required placeholder="Enter product name">
+</div>
+<div>
+<label for="category">Category</label>
+<input id="category" required placeholder="e.g. Home, Lifestyle">
+</div>
+<div>
+<label for="price">Price (₱)</label>
+<input id="price" type="number" min="0.01" step="0.01" required placeholder="0.00">
+</div>
+<div>
+<label for="stock">Initial Stock</label>
+<input id="stock" type="number" min="0" step="1" required placeholder="0">
+</div>
+<div class="full">
+<label for="description">Product Description</label>
+<textarea id="description" placeholder="Describe the product"></textarea>
+</div>
+<div class="full">
+<button class="btn" type="submit" id="saveBtn">Save Product</button>
+<button class="small-btn" type="button" id="cancelBtn" hidden>Cancel Edit</button>
+</div>
+</div>
+</form>
+<p class="status" id="message">Demo mode: changes are saved only in this browser.</p>
+</section>
+
+<section class="panel">
+<div class="top">
+<h2>Product List</h2>
+<input class="search" id="search" placeholder="Search products...">
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+</thead>
+<tbody id="productRows"></tbody>
+</table>
+</div>
+</section>
+</main>
+
+<script>
+const KEY="habiAdminProducts";
+let products=JSON.parse(localStorage.getItem(KEY)||"[]");
+let editingId=null;
+
+const form=document.getElementById("productForm");
+const rows=document.getElementById("productRows");
+const message=document.getElementById("message");
+
+function peso(value){
+ return "₱"+Number(value).toLocaleString("en-PH",{minimumFractionDigits:2});
+}
+
+function saveData(){
+ localStorage.setItem(KEY,JSON.stringify(products));
+}
+
+function render(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const filtered=products.filter(p=>
+  p.name.toLowerCase().includes(query)||
+  p.category.toLowerCase().includes(query)
+ );
+
+ rows.innerHTML=filtered.map(p=>`
+ <tr>
+ <td>${escapeText(p.name)}</td>
+ <td>${escapeText(p.category)}</td>
+ <td>${peso(p.price)}</td>
+ <td>${p.stock}</td>
+ <td>
+ <button class="small-btn" onclick="editProduct(${p.id})">Edit</button>
+ <button class="small-btn delete" onclick="deleteProduct(${p.id})">Delete</button>
+ </td>
+ </tr>`).join("")||'<tr><td colspan="5">No products added yet.</td></tr>';
+}
+
+function escapeText(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+form.addEventListener("submit",function(event){
+ event.preventDefault();
+
+ const product={
+  id:editingId||Date.now(),
+  name:document.getElementById("name").value.trim(),
+  category:document.getElementById("category").value.trim(),
+  price:Number(document.getElementById("price").value),
+  stock:Number(document.getElementById("stock").value),
+  description:document.getElementById("description").value.trim()
+ };
+
+ if(editingId){
+  products=products.map(p=>p.id===editingId?product:p);
+  message.textContent="Product updated in this browser.";
+ }else{
+  products.push(product);
+  message.textContent="Product saved in this browser.";
+ }
+
+ saveData();
+ form.reset();
+ editingId=null;
+ document.getElementById("formTitle").textContent="Add New Product";
+ document.getElementById("saveBtn").textContent="Save Product";
+ document.getElementById("cancelBtn").hidden=true;
+ render();
+});
+
+function editProduct(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+ editingId=id;
+ document.getElementById("name").value=p.name;
+ document.getElementById("category").value=p.category;
+ document.getElementById("price").value=p.price;
+ document.getElementById("stock").value=p.stock;
+ document.getElementById("description").value=p.description;
+ document.getElementById("formTitle").textContent="Edit Product";
+ document.getElementById("saveBtn").textContent="Update Product";
+ document.getElementById("cancelBtn").hidden=false;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteProduct(id){
+ if(!confirm("Delete this product?"))return;
+ products=products.filter(p=>p.id!==id);
+ saveData();
+ render();
+ message.textContent="Product deleted from this browser.";
+}
+
+document.getElementById("cancelBtn").addEventListener("click",()=>{
+ editingId=null;
+ form.reset();
+ document.getElementById("formTitle").textContent="Add New Product";
+ document.getElementById("saveBtn").textContent="Save Product";
+ document.getElementById("cancelBtn").hidden=true;
+});
+
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
