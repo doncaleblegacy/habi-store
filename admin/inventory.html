@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory Management | HABI</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+body{background:#f7f7f5;color:#292929}
+.manager{max-width:1150px;margin:45px auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+h1{font:38px Georgia;margin:8px 0}
+.top p,.muted{color:#888}
+.btn{border:0;border-radius:30px;padding:12px 20px;background:#292929;color:white;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.panel{background:#fff;padding:24px;border-radius:20px;box-shadow:8px 8px 20px #e8e8e5,-8px -8px 20px white}
+.panel small{color:#888}
+.panel strong{display:block;font:30px Georgia;margin-top:12px}
+.section{margin-top:28px}
+.search{padding:13px;border:1px solid #e6e3dc;border-radius:25px;background:#fff;max-width:300px;width:100%}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #eee;font-size:14px}
+th{color:#888;font-weight:400}
+.table-wrap{overflow-x:auto}
+.status{font-size:12px;border-radius:20px;padding:6px 10px;display:inline-block}
+.good{background:#edf5ed;color:#397346}
+.low{background:#fff4df;color:#93691c}
+.out{background:#fbeaea;color:#a33}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="manager">
+<header class="top">
+<div>
+<div style="letter-spacing:5px;font-weight:bold">HABI</div>
+<h1>Inventory Management</h1>
+<p>Monitor product stock and availability.</p>
+</div>
+<button class="btn" onclick="location.href='dashboard.html'">← Dashboard</button>
+</header>
+
+<section class="grid">
+<div class="panel"><small>Total Products</small><strong id="totalProducts">0</strong></div>
+<div class="panel"><small>Low Stock</small><strong id="lowStock">0</strong></div>
+<div class="panel"><small>Out of Stock</small><strong id="outStock">0</strong></div>
+</section>
+
+<section class="section panel">
+<div class="top">
+<h2>Stock Overview</h2>
+<input class="search" id="search" placeholder="Search products...">
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Category</th>
+<th>Price</th>
+<th>Available Stock</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="inventoryRows"></tbody>
+</table>
+</div>
+<p class="muted" style="font-size:13px;margin-top:22px">
+Demo preview: inventory data is read from this browser only. Automatic stock synchronization requires the shared backend and database.
+</p>
+</section>
+</main>
+
+<script>
+const KEY="habiAdminProducts";
+const LOW_STOCK_LIMIT=5;
+
+let products=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+function peso(value){
+ return "₱"+Number(value).toLocaleString("en-PH",{minimumFractionDigits:2});
+}
+
+function getStatus(stock){
+ if(stock<=0)return {label:"Out of Stock",className:"out"};
+ if(stock<=LOW_STOCK_LIMIT)return {label:"Low Stock",className:"low"};
+ return {label:"In Stock",className:"good"};
+}
+
+function render(){
+ const query=document.getElementById("search").value.toLowerCase();
+
+ document.getElementById("totalProducts").textContent=products.length;
+ document.getElementById("lowStock").textContent=
+  products.filter(p=>p.stock>0&&p.stock<=LOW_STOCK_LIMIT).length;
+ document.getElementById("outStock").textContent=
+  products.filter(p=>p.stock<=0).length;
+
+ const filtered=products.filter(p=>
+  p.name.toLowerCase().includes(query)||
+  p.category.toLowerCase().includes(query)
+ );
+
+ document.getElementById("inventoryRows").innerHTML=
+ filtered.map(p=>{
+  const status=getStatus(Number(p.stock));
+  return `
+  <tr>
+   <td>${escapeText(p.name)}</td>
+   <td>${escapeText(p.category)}</td>
+   <td>${peso(p.price)}</td>
+   <td>${p.stock}</td>
+   <td><span class="status ${status.className}">${status.label}</span></td>
+  </tr>`;
+ }).join("")||'<tr><td colspan="5">No inventory records found.</td></tr>';
+}
+
+function escapeText(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+document.getElementById("search").addEventListener("input",render);
+
+window.addEventListener("storage",function(event){
+ if(event.key===KEY){
+  products=JSON.parse(event.newValue||"[]");
+  render();
+ }
+});
+
+render();
+</script>
+</body>
+</html>
