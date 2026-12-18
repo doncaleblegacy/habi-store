@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Login | HABI Store</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <main class="admin-login-page">
+    <section class="admin-login-card">
+
+      <a class="brand" href="../index.html">
+        HABI
+        <small>BY DON CALEB LEGACY</small>
+      </a>
+
+      <div class="eyebrow">ADMINISTRATION</div>
+
+      <h1>Welcome back.</h1>
+      <p>Sign in to access the HABI Store administration panel.</p>
+
+      <form id="adminLoginForm">
+        <label for="adminEmail">Admin Email</label>
+        <input
+          type="email"
+          id="adminEmail"
+          placeholder="Enter admin email"
+          autocomplete="username"
+          required
+        >
+
+        <label for="adminPassword">Password</label>
+        <input
+          type="password"
+          id="adminPassword"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit" class="btn primary">
+          Sign In
+        </button>
+      </form>
+
+      <p id="loginMessage" role="status" aria-live="polite"></p>
+
+      <a class="back-link" href="../index.html">
+        ← Back to HABI Store
+      </a>
+
+      <footer>
+        © 2026 HABI Store · Don Caleb Legacy
+      </footer>
+
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("adminLoginForm")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        document.getElementById("loginMessage").textContent =
+          "Admin authentication is not connected yet.";
+      });
+  </script>
+
+</body>
+</html>
