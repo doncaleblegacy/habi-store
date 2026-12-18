@@ -167,6 +167,9 @@ function renderCart(){
 const checkoutOverlay = document.getElementById("checkoutOverlay");
 const checkoutClose = document.getElementById("checkoutClose");
 const checkoutForm = document.getElementById("checkoutForm");
+const confirmationOverlay = document.getElementById("confirmationOverlay");
+const confirmationClose = document.getElementById("confirmationClose");
+
 
 function renderCheckout(){
   const itemsBox = document.getElementById("checkoutItems");
@@ -225,18 +228,67 @@ checkoutOverlay.addEventListener("click", event => {
   }
 });
 
+
+function showOrderConfirmation(){
+  const validItems = cart.filter(item =>
+    products.some(product => product.id === item.id)
+  );
+
+  if(!validItems.length) return;
+
+  const itemsBox = document.getElementById("confirmationItems");
+
+  itemsBox.innerHTML = validItems.map(item => {
+    const product = products.find(p => p.id === item.id);
+
+    return `
+      <div class="checkout-total">
+        <span>${product.name} × ${item.qty}</span>
+        <strong>${money(product.price * item.qty)}</strong>
+      </div>
+    `;
+  }).join("");
+
+  const subtotal = validItems.reduce((sum,item) => {
+    const product = products.find(p => p.id === item.id);
+    return sum + product.price * item.qty;
+  }, 0);
+
+  document.getElementById("confirmationSubtotal").textContent =
+    money(subtotal);
+
+  document.getElementById("confirmationReference").textContent =
+    "HABI-PREVIEW-" + Date.now().toString().slice(-6);
+
+  closeCheckout();
+
+  confirmationOverlay.classList.add("show");
+  confirmationOverlay.setAttribute("aria-hidden", "false");
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
 checkoutForm.addEventListener("submit", event => {
   event.preventDefault();
 
   if(!checkoutForm.reportValidity()) return;
 
-  alert(
-    "Checkout preview completed!\n\n" +
-    "Your information has been entered successfully.\n\n" +
-    "No actual order has been submitted or saved. " +
-    "Order processing and payment services are not connected yet."
-  );
+  showOrderConfirmation();
 });
+
+function closeConfirmation(){
+  confirmationOverlay.classList.remove("show");
+  confirmationOverlay.setAttribute("aria-hidden", "true");
+
+  checkoutForm.reset();
+
+  cart = [];
+  save();
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+confirmationClose.addEventListener("click", closeConfirmation);
 
 /* PRODUCT DETAILS POPUP */
 
@@ -375,8 +427,9 @@ adminOverlay.addEventListener("click", event => {
 
 document.addEventListener("keydown", event => {
   if(event.key === "Escape"){
-    if(adminOverlay.classList.contains("show")){
-      closeAdminLogin();
+
+    if(confirmationOverlay.classList.contains("show")){
+      closeConfirmation();
     }
 
     if(document.getElementById("productModal").classList.contains("show")){
@@ -390,8 +443,13 @@ document.addEventListener("keydown", event => {
     if(checkoutOverlay.classList.contains("show")){
       closeCheckout();
     }
+
+    if(adminOverlay.classList.contains("show")){
+      closeAdminLogin();
+    }
   }
 });
+
 
 adminLoginForm.addEventListener("submit", event => {
   event.preventDefault();
