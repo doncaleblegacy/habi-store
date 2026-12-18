@@ -570,3 +570,116 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     padding: 20px;
   }
 }
+
+/* HABI ORDER CONFIRMATION */
+
+.confirmation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 25px 15px;
+  background: rgba(37, 37, 34, .38);
+  backdrop-filter: blur(9px);
+}
+
+.confirmation-overlay.show {
+  display: flex;
+}
+
+.confirmation-card {
+  width: min(560px, 100%);
+  padding: 42px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--milk);
+  box-shadow: 12px 12px 32px #0002, -5px -5px 20px #fff;
+  text-align: center;
+}
+
+.confirmation-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  background: var(--milk);
+  box-shadow: var(--shadow);
+  color: var(--gold);
+  font-size: 30px;
+}
+
+.confirmation-card h2 {
+  margin: 14px 0;
+  font: 400 34px/1.2 Georgia, serif;
+}
+
+.confirmation-message {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.confirmation-reference {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 25px 0;
+  padding: 17px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--soft);
+}
+
+.confirmation-reference span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.confirmation-reference strong {
+  color: var(--gold);
+  letter-spacing: .08em;
+}
+
+.confirmation-summary {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  text-align: left;
+}
+
+.confirmation-summary h3 {
+  margin: 0 0 15px;
+  font: 400 22px Georgia, serif;
+}
+
+.confirmation-note {
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.confirmation-button {
+  width: 100%;
+  padding: 14px;
+}
+
+@media(max-width:480px) {
+  .confirmation-card {
+    padding: 30px 20px;
+  }
+
+  .confirmation-card h2 {
+    font-size: 29px;
+  }
+
+  .confirmation-summary {
+    padding: 17px;
+  }
+}
