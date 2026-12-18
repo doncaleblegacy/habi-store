@@ -1,199 +1,679 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Products Management | HABI</title>
-<link rel="stylesheet" href="../style.css">
+
 <style>
-body{background:#f7f7f5;color:#292929}
-.manager{max-width:1150px;margin:45px auto;padding:20px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.top h1{font:38px Georgia;margin:8px 0}
-.top p{color:#888}
-.btn{border:0;border-radius:30px;padding:12px 20px;background:#292929;color:white;cursor:pointer}
-.panel{background:white;padding:25px;border-radius:20px;margin-top:25px;box-shadow:8px 8px 20px #e8e8e5,-8px -8px 20px white}
-.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-label{display:block;font-size:13px;margin-bottom:7px;color:#777}
-input,textarea,select{width:100%;box-sizing:border-box;padding:13px;border:1px solid #e6e3dc;border-radius:12px;background:#fafaf8;font:inherit}
-textarea{min-height:85px;resize:vertical}
+:root{
+  --bg:#f5f5f2;
+  --white:#fff;
+  --ink:#292929;
+  --muted:#85857e;
+  --gold:#b89a67;
+  --line:#eaeae5;
+  --shadow:7px 7px 18px #e6e6e1,-7px -7px 18px #fff;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+}
+
+a{text-decoration:none;color:inherit}
+
+.admin-layout{
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:245px;
+  background:#fff;
+  padding:30px 20px;
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
+}
+
+.brand{
+  font-size:21px;
+  font-weight:bold;
+  letter-spacing:7px;
+  margin:5px 12px 8px;
+}
+
+.brand-sub{
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  margin:0 12px 42px;
+}
+
+.nav-label{
+  color:#aaa;
+  font-size:10px;
+  letter-spacing:2px;
+  margin:0 12px 15px;
+}
+
+.nav-links{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.nav-links a{
+  padding:14px 15px;
+  border-radius:12px;
+  font-size:14px;
+  color:#686861;
+  transition:.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+  background:#f3f0e9;
+  color:#292929;
+}
+
+.nav-links a.active{
+  border-left:3px solid var(--gold);
+  font-weight:bold;
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+  padding:20px 12px 0;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+/* MAIN */
+.main-content{
+  flex:1;
+  min-width:0;
+  padding:35px;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:28px;
+}
+
+.page-title h1{
+  font:36px Georgia,serif;
+  margin:0 0 8px;
+}
+
+.page-title p{
+  color:var(--muted);
+  margin:0;
+  font-size:13px;
+}
+
+.back-btn{
+  background:#292929;
+  color:white;
+  padding:12px 19px;
+  border-radius:30px;
+  font-size:13px;
+}
+
+/* PANELS */
+.panel{
+  background:#fff;
+  padding:26px;
+  border-radius:19px;
+  box-shadow:var(--shadow);
+  margin-top:22px;
+}
+
+.panel-heading{
+  font:23px Georgia,serif;
+  font-weight:normal;
+  margin:0 0 22px;
+}
+
+/* FORM */
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+
+.field label{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+
+.field input,
+.field textarea{
+  width:100%;
+  padding:14px;
+  border:1px solid #e6e3dc;
+  border-radius:12px;
+  background:#fafaf8;
+  font:13px Arial,sans-serif;
+  outline:none;
+}
+
+.field input:focus,
+.field textarea:focus{
+  border-color:var(--gold);
+}
+
+.field textarea{
+  min-height:95px;
+  resize:vertical;
+}
+
 .full{grid-column:1/-1}
-.search{max-width:300px}
-table{width:100%;border-collapse:collapse;margin-top:18px}
-th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #eee;font-size:14px}
-th{color:#888;font-weight:400}
-.small-btn{border:0;background:#f1eee7;border-radius:20px;padding:8px 12px;cursor:pointer;margin:2px}
-.delete{color:#a33}
-.status{color:#9a7b3f;font-size:13px}
-@media(max-width:650px){.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.table-wrap{overflow-x:auto}}
+
+.form-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.primary-btn{
+  border:0;
+  border-radius:30px;
+  padding:13px 22px;
+  background:#292929;
+  color:white;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.secondary-btn{
+  border:0;
+  border-radius:30px;
+  padding:12px 18px;
+  background:#f1eee7;
+  color:#555;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.form-message{
+  color:#9a7b3f;
+  font-size:12px;
+  margin:17px 0 0;
+}
+
+/* PRODUCT LIST */
+.list-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.list-heading h2{
+  font:23px Georgia,serif;
+  font-weight:normal;
+  margin:0;
+}
+
+.search{
+  width:100%;
+  max-width:300px;
+  padding:13px 16px;
+  border:1px solid #e6e3dc;
+  border-radius:25px;
+  background:#fff;
+  outline:none;
+  font-size:13px;
+}
+
+.search:focus{border-color:var(--gold)}
+
+.table-wrap{
+  width:100%;
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
+}
+
+th,td{
+  text-align:left;
+  padding:16px 10px;
+  border-bottom:1px solid #eee;
+  font-size:13px;
+  vertical-align:middle;
+}
+
+th{
+  color:var(--muted);
+  font-weight:normal;
+}
+
+.small-btn{
+  border:0;
+  background:#f1eee7;
+  border-radius:20px;
+  padding:8px 13px;
+  cursor:pointer;
+  font-size:11px;
+  margin:2px;
+}
+
+.delete-btn{
+  background:#fbeaea;
+  color:#a33;
+}
+
+.empty-state{
+  text-align:center;
+  padding:35px 10px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.note{
+  color:#999;
+  font-size:11px;
+  line-height:1.6;
+  margin-top:20px;
+}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .admin-layout{flex-direction:column}
+
+  .sidebar{
+    width:100%;
+    padding:18px;
+    border-right:0;
+    border-bottom:1px solid var(--line);
+  }
+
+  .brand-sub{margin-bottom:20px}
+  .nav-label{margin-bottom:10px}
+
+  .nav-links{
+    flex-direction:row;
+    overflow-x:auto;
+    padding-bottom:8px;
+  }
+
+  .nav-links a{
+    white-space:nowrap;
+    padding:12px 14px;
+  }
+
+  .sidebar-bottom{display:none}
+  .main-content{padding:22px 17px}
+
+  .topbar{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .page-title h1{font-size:30px}
+  .panel{padding:20px}
+  .form-grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+}
+
+@media(max-width:420px){
+  .search{max-width:100%}
+}
 </style>
 </head>
+
 <body>
-<main class="manager">
-<header class="top">
-<div>
-<div style="letter-spacing:5px;font-weight:bold">HABI</div>
-<h1>Products Management</h1>
-<p>Add and manage your store products.</p>
-</div>
-<button class="btn" onclick="location.href='dashboard.html'">← Dashboard</button>
-</header>
 
-<section class="panel">
-<h2 id="formTitle">Add New Product</h2>
-<form id="productForm">
-<div class="form-grid">
-<div>
-<label for="name">Product Name</label>
-<input id="name" required placeholder="Enter product name">
-</div>
-<div>
-<label for="category">Category</label>
-<input id="category" required placeholder="e.g. Home, Lifestyle">
-</div>
-<div>
-<label for="price">Price (₱)</label>
-<input id="price" type="number" min="0.01" step="0.01" required placeholder="0.00">
-</div>
-<div>
-<label for="stock">Initial Stock</label>
-<input id="stock" type="number" min="0" step="1" required placeholder="0">
-</div>
-<div class="full">
-<label for="description">Product Description</label>
-<textarea id="description" placeholder="Describe the product"></textarea>
-</div>
-<div class="full">
-<button class="btn" type="submit" id="saveBtn">Save Product</button>
-<button class="small-btn" type="button" id="cancelBtn" hidden>Cancel Edit</button>
-</div>
-</div>
-</form>
-<p class="status" id="message">Demo mode: changes are saved only in this browser.</p>
-</section>
+<div class="admin-layout">
 
-<section class="panel">
-<div class="top">
-<h2>Product List</h2>
-<input class="search" id="search" placeholder="Search products...">
+  <aside class="sidebar">
+    <div class="brand">HABI</div>
+    <div class="brand-sub">STORE MANAGEMENT</div>
+
+    <div class="nav-label">MAIN MENU</div>
+
+    <nav class="nav-links">
+      <a href="dashboard.html">Overview</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="orders.html">Orders</a>
+      <a href="sales.html">Sales</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      HABI Store<br>
+      Don Caleb Legacy<br>
+      <span>Admin Panel Preview</span>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="page-title">
+        <h1>Products Management</h1>
+        <p>Add and manage your store products.</p>
+      </div>
+
+      <a class="back-btn" href="dashboard.html">← Dashboard</a>
+    </header>
+
+    <!-- ADD / EDIT PRODUCT -->
+    <section class="panel">
+
+      <h2 class="panel-heading" id="formTitle">Add New Product</h2>
+
+      <form id="productForm">
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="name">Product Name</label>
+            <input id="name" required placeholder="Enter product name">
+          </div>
+
+          <div class="field">
+            <label for="category">Category</label>
+            <input id="category" required placeholder="e.g. Home, Lifestyle">
+          </div>
+
+          <div class="field">
+            <label for="price">Price (₱)</label>
+            <input
+              id="price"
+              type="number"
+              min="0.01"
+              step="0.01"
+              required
+              placeholder="0.00"
+            >
+          </div>
+
+          <div class="field">
+            <label for="stock">Initial Stock</label>
+            <input
+              id="stock"
+              type="number"
+              min="0"
+              step="1"
+              required
+              placeholder="0"
+            >
+          </div>
+
+          <div class="field full">
+            <label for="description">Product Description</label>
+            <textarea
+              id="description"
+              placeholder="Describe the product"
+            ></textarea>
+          </div>
+
+          <div class="field full">
+            <div class="form-actions">
+              <button class="primary-btn" type="submit" id="saveBtn">
+                Save Product
+              </button>
+
+              <button
+                class="secondary-btn"
+                type="button"
+                id="cancelBtn"
+                hidden
+              >
+                Cancel Edit
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </form>
+
+      <p class="form-message" id="message">
+        Demo mode: changes are saved only in this browser.
+      </p>
+
+    </section>
+
+    <!-- PRODUCT LIST -->
+    <section class="panel">
+
+      <div class="list-heading">
+        <h2>Product List</h2>
+
+        <input
+          class="search"
+          id="search"
+          type="search"
+          placeholder="Search products..."
+        >
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="productRows"></tbody>
+        </table>
+      </div>
+
+      <p class="note">
+        Demo preview: product changes are stored in this browser only.
+        Shared product management requires the backend and database.
+      </p>
+
+    </section>
+
+  </main>
 </div>
-<div class="table-wrap">
-<table>
-<thead>
-<tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
-</thead>
-<tbody id="productRows"></tbody>
-</table>
-</div>
-</section>
-</main>
 
 <script>
-const KEY="habiAdminProducts";
-let products=JSON.parse(localStorage.getItem(KEY)||"[]");
-let editingId=null;
+const KEY = "habiAdminProducts";
 
-const form=document.getElementById("productForm");
-const rows=document.getElementById("productRows");
-const message=document.getElementById("message");
+function loadProducts(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  }catch(error){
+    return [];
+  }
+}
+
+let products = loadProducts();
+let editingId = null;
+
+const form = document.getElementById("productForm");
+const rows = document.getElementById("productRows");
+const message = document.getElementById("message");
 
 function peso(value){
- return "₱"+Number(value).toLocaleString("en-PH",{minimumFractionDigits:2});
+  const amount = Number(value);
+  return "₱" + (Number.isFinite(amount) ? amount : 0)
+    .toLocaleString("en-PH",{
+      minimumFractionDigits:2,
+      maximumFractionDigits:2
+    });
 }
 
 function saveData(){
- localStorage.setItem(KEY,JSON.stringify(products));
-}
-
-function render(){
- const query=document.getElementById("search").value.toLowerCase();
- const filtered=products.filter(p=>
-  p.name.toLowerCase().includes(query)||
-  p.category.toLowerCase().includes(query)
- );
-
- rows.innerHTML=filtered.map(p=>`
- <tr>
- <td>${escapeText(p.name)}</td>
- <td>${escapeText(p.category)}</td>
- <td>${peso(p.price)}</td>
- <td>${p.stock}</td>
- <td>
- <button class="small-btn" onclick="editProduct(${p.id})">Edit</button>
- <button class="small-btn delete" onclick="deleteProduct(${p.id})">Delete</button>
- </td>
- </tr>`).join("")||'<tr><td colspan="5">No products added yet.</td></tr>';
+  localStorage.setItem(KEY,JSON.stringify(products));
 }
 
 function escapeText(value){
- return String(value).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function render(){
+  const query = document
+    .getElementById("search")
+    .value
+    .toLowerCase()
+    .trim();
+
+  const filtered = products.filter(p=>
+    String(p.name || "").toLowerCase().includes(query) ||
+    String(p.category || "").toLowerCase().includes(query)
+  );
+
+  rows.innerHTML = filtered.map(p=>`
+    <tr>
+      <td>${escapeText(p.name)}</td>
+      <td>${escapeText(p.category)}</td>
+      <td>${peso(p.price)}</td>
+      <td>${Number(p.stock) || 0}</td>
+      <td>
+        <button
+          class="small-btn"
+          type="button"
+          onclick="editProduct(${Number(p.id)})"
+        >Edit</button>
+
+        <button
+          class="small-btn delete-btn"
+          type="button"
+          onclick="deleteProduct(${Number(p.id)})"
+        >Delete</button>
+      </td>
+    </tr>
+  `).join("") || `
+    <tr>
+      <td colspan="5" class="empty-state">
+        No products added yet.
+      </td>
+    </tr>
+  `;
+}
+
+function resetForm(){
+  editingId = null;
+  form.reset();
+
+  document.getElementById("formTitle").textContent = "Add New Product";
+  document.getElementById("saveBtn").textContent = "Save Product";
+  document.getElementById("cancelBtn").hidden = true;
 }
 
 form.addEventListener("submit",function(event){
- event.preventDefault();
+  event.preventDefault();
 
- const product={
-  id:editingId||Date.now(),
-  name:document.getElementById("name").value.trim(),
-  category:document.getElementById("category").value.trim(),
-  price:Number(document.getElementById("price").value),
-  stock:Number(document.getElementById("stock").value),
-  description:document.getElementById("description").value.trim()
- };
+  const name = document.getElementById("name").value.trim();
+  const category = document.getElementById("category").value.trim();
+  const price = Number(document.getElementById("price").value);
+  const stock = Number(document.getElementById("stock").value);
 
- if(editingId){
-  products=products.map(p=>p.id===editingId?product:p);
-  message.textContent="Product updated in this browser.";
- }else{
-  products.push(product);
-  message.textContent="Product saved in this browser.";
- }
+  if(!name || !category || !Number.isFinite(price) || price <= 0 ||
+     !Number.isInteger(stock) || stock < 0){
+    message.textContent = "Please enter valid product information.";
+    return;
+  }
 
- saveData();
- form.reset();
- editingId=null;
- document.getElementById("formTitle").textContent="Add New Product";
- document.getElementById("saveBtn").textContent="Save Product";
- document.getElementById("cancelBtn").hidden=true;
- render();
+  const product = {
+    id:editingId || Date.now(),
+    name,
+    category,
+    price,
+    stock,
+    description:document.getElementById("description").value.trim()
+  };
+
+  if(editingId){
+    products = products.map(p=>p.id === editingId ? product : p);
+    message.textContent = "Product updated in this browser.";
+  }else{
+    products.push(product);
+    message.textContent = "Product saved in this browser.";
+  }
+
+  saveData();
+  resetForm();
+  render();
 });
 
 function editProduct(id){
- const p=products.find(x=>x.id===id);
- if(!p)return;
- editingId=id;
- document.getElementById("name").value=p.name;
- document.getElementById("category").value=p.category;
- document.getElementById("price").value=p.price;
- document.getElementById("stock").value=p.stock;
- document.getElementById("description").value=p.description;
- document.getElementById("formTitle").textContent="Edit Product";
- document.getElementById("saveBtn").textContent="Update Product";
- document.getElementById("cancelBtn").hidden=false;
- window.scrollTo({top:0,behavior:"smooth"});
+  const product = products.find(p=>p.id === id);
+  if(!product)return;
+
+  editingId = id;
+
+  document.getElementById("name").value = product.name;
+  document.getElementById("category").value = product.category;
+  document.getElementById("price").value = product.price;
+  document.getElementById("stock").value = product.stock;
+  document.getElementById("description").value = product.description || "";
+
+  document.getElementById("formTitle").textContent = "Edit Product";
+  document.getElementById("saveBtn").textContent = "Update Product";
+  document.getElementById("cancelBtn").hidden = false;
+
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function deleteProduct(id){
- if(!confirm("Delete this product?"))return;
- products=products.filter(p=>p.id!==id);
- saveData();
- render();
- message.textContent="Product deleted from this browser.";
+  if(!confirm("Delete this product?"))return;
+
+  products = products.filter(p=>p.id !== id);
+
+  if(editingId === id){
+    resetForm();
+  }
+
+  saveData();
+  render();
+
+  message.textContent = "Product deleted from this browser.";
 }
 
 document.getElementById("cancelBtn").addEventListener("click",()=>{
- editingId=null;
- form.reset();
- document.getElementById("formTitle").textContent="Add New Product";
- document.getElementById("saveBtn").textContent="Save Product";
- document.getElementById("cancelBtn").hidden=true;
+  resetForm();
+  message.textContent = "Editing cancelled.";
 });
 
 document.getElementById("search").addEventListener("input",render);
+
+window.addEventListener("storage",event=>{
+  if(event.key === KEY){
+    products = loadProducts();
+    render();
+  }
+});
+
 render();
 </script>
+
 </body>
 </html>
