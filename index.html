@@ -146,5 +146,48 @@
     </form>
   </section>
 </div>
+  
+<!-- HABI ORDER CONFIRMATION -->
+<div class="confirmation-overlay" id="confirmationOverlay" aria-hidden="true">
+  <section class="confirmation-card">
+
+    <div class="confirmation-icon">✓</div>
+
+    <div class="eyebrow">HABI STORE</div>
+
+    <h2>Thank you for your order.</h2>
+
+    <p class="confirmation-message">
+      Your checkout preview has been completed successfully.
+    </p>
+
+    <div class="confirmation-reference">
+      <span>Preview Reference</span>
+      <strong id="confirmationReference">HABI-PREVIEW</strong>
+    </div>
+
+    <div class="confirmation-summary">
+      <h3>Order Summary</h3>
+      <div id="confirmationItems"></div>
+
+      <div class="checkout-total">
+        <span>Subtotal</span>
+        <strong id="confirmationSubtotal">₱0</strong>
+      </div>
+    </div>
+
+    <p class="confirmation-note">
+      This is a demonstration only. No actual order has been saved,
+      and no payment or delivery has been processed.
+    </p>
+
+    <button type="button" class="btn primary confirmation-button"
+      id="confirmationClose">
+      Continue Shopping
+    </button>
+
+  </section>
+</div>
+
   <script src="script.js" defer></script>
 </body></html>
