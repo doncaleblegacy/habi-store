@@ -1,0 +1,66 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HABI Admin Dashboard</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+body{background:#f7f7f5;color:#292929}
+.admin-wrap{max-width:1150px;margin:55px auto;padding:24px}
+.admin-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:35px}
+.admin-header h1{font:38px Georgia;margin:8px 0}
+.admin-header p{color:#777}
+.admin-btn{border:0;border-radius:30px;padding:12px 22px;background:#252525;color:white;cursor:pointer}
+.admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.panel{background:#fff;border-radius:20px;padding:25px;box-shadow:8px 8px 20px #e8e8e5,-8px -8px 20px #fff}
+.panel small{color:#888}
+.panel strong{display:block;font:30px Georgia;margin-top:12px}
+.section{margin-top:30px}
+.section h2{font:26px Georgia;font-weight:400}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.action{padding:13px 18px;border:0;border-radius:30px;background:#fff;box-shadow:5px 5px 12px #e5e5e2,-5px -5px 12px #fff;cursor:pointer}
+.action:hover{background:#eeeae1}
+.admin-note{color:#888;font-size:13px;margin-top:25px}
+@media(max-width:750px){.admin-grid{grid-template-columns:repeat(2,1fr)}.admin-wrap{margin:25px auto;padding:16px}}
+@media(max-width:420px){.admin-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="admin-wrap">
+<header class="admin-header">
+<div>
+<div style="letter-spacing:5px;font-weight:bold">HABI</div>
+<h1>Admin Dashboard</h1>
+<p>Store management · Don Caleb Legacy</p>
+</div>
+<button class="admin-btn" onclick="location.href='../index.html'">Back to Store</button>
+</header>
+
+<section class="admin-grid">
+<div class="panel"><small>Total Products</small><strong>0</strong></div>
+<div class="panel"><small>Inventory Items</small><strong>0</strong></div>
+<div class="panel"><small>Pending Orders</small><strong>0</strong></div>
+<div class="panel"><small>Total Sales</small><strong>₱0</strong></div>
+</section>
+
+<section class="section">
+<h2>Store Management</h2>
+<div class="actions">
+<button class="action" onclick="alert('Product management will be connected next.')">Products</button>
+<button class="action" onclick="alert('Inventory management will be connected next.')">Inventory / Stock</button>
+<button class="action" onclick="alert('Order management will be connected next.')">Orders</button>
+<button class="action" onclick="alert('Sales overview will be connected next.')">Sales Overview</button>
+</div>
+</section>
+
+<section class="section panel">
+<h2>Recent Activity</h2>
+<p style="color:#888">No orders or activity yet.</p>
+</section>
+
+<p class="admin-note">Frontend preview only. Dashboard data and secure admin authentication are not connected yet.</p>
+</main>
+</body>
+</html>
