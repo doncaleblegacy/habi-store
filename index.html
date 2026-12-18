@@ -58,5 +58,93 @@
 </div>
 <div class="overlay" id="cartOverlay"><aside class="drawer"><div class="drawer-head"><h2>Your cart</h2><button class="close" id="cartClose" aria-label="Close cart">×</button></div><div id="cartItems"></div><div id="cartBottom"></div><div class="notice">Demo stage: cart data is saved in this browser only. Checkout, payment processing and courier booking will be added in later phases.</div></aside></div>
 <div class="modal" id="productModal"><div class="modal-box" id="modalContent"></div></div>
-<script src="script.js" defer></script>
+
+<!-- HABI CHECKOUT -->
+<div class="checkout-overlay" id="checkoutOverlay" aria-hidden="true">
+  <section class="checkout-page">
+    <div class="checkout-header">
+      <div>
+        <div class="eyebrow">HABI STORE</div>
+        <h2>Checkout</h2>
+        <p>Complete your details to review your order.</p>
+      </div>
+      <button type="button" class="close" id="checkoutClose" aria-label="Close checkout">×</button>
+    </div>
+
+    <form id="checkoutForm">
+      <div class="checkout-layout">
+
+        <div class="checkout-fields">
+          <h3>Customer Information</h3>
+
+          <label for="customerName">Full Name</label>
+          <input type="text" id="customerName" name="customerName"
+            placeholder="Enter your full name" autocomplete="name" required>
+
+          <label for="customerPhone">Contact Number</label>
+          <input type="tel" id="customerPhone" name="customerPhone"
+            placeholder="09XXXXXXXXX" autocomplete="tel" required>
+
+          <label for="customerEmail">Email Address</label>
+          <input type="email" id="customerEmail" name="customerEmail"
+            placeholder="Enter your email" autocomplete="email" required>
+
+          <h3>Delivery Address</h3>
+
+          <label for="customerAddress">House No. / Street / Barangay</label>
+          <textarea id="customerAddress" name="customerAddress"
+            placeholder="Complete delivery address" autocomplete="street-address"
+            rows="3" required></textarea>
+
+          <label for="customerCity">City / Municipality</label>
+          <input type="text" id="customerCity" name="customerCity"
+            placeholder="Enter city or municipality" required>
+
+          <label for="customerProvince">Province</label>
+          <input type="text" id="customerProvince" name="customerProvince"
+            placeholder="Enter province" required>
+
+          <label for="customerPostal">Postal Code</label>
+          <input type="text" id="customerPostal" name="customerPostal"
+            placeholder="Postal code" autocomplete="postal-code" required>
+
+          <label for="deliveryNotes">Delivery Notes (Optional)</label>
+          <textarea id="deliveryNotes" name="deliveryNotes"
+            placeholder="Additional delivery instructions"
+            rows="2"></textarea>
+        </div>
+
+        <aside class="checkout-summary">
+          <h3>Order Summary</h3>
+          <div id="checkoutItems"></div>
+
+          <div class="checkout-total">
+            <span>Subtotal</span>
+            <strong id="checkoutSubtotal">₱0</strong>
+          </div>
+
+          <div class="checkout-total">
+            <span>Delivery Fee</span>
+            <strong>To be confirmed</strong>
+          </div>
+
+          <div class="checkout-payment">
+            <strong>Payment Method</strong>
+            <p>Payment options will be available once checkout and payment services are configured.</p>
+          </div>
+
+          <button type="submit" class="btn primary checkout-submit">
+            Place Order
+          </button>
+
+          <p class="checkout-disclaimer">
+            Checkout preview only. No actual order or payment will be processed yet.
+          </p>
+        </aside>
+
+      </div>
+    </form>
+  </section>
+</div>
+  <script src="script.js" defer></script>
 </body></html>
