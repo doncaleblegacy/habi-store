@@ -20,3 +20,45 @@ document.getElementById("cartClose").onclick=()=>document.getElementById("cartOv
 document.getElementById("cartOverlay").addEventListener("click",e=>{if(e.target.id==="cartOverlay")e.currentTarget.classList.remove("show")});
 document.getElementById("productModal").addEventListener("click",e=>{if(e.target.id==="productModal")closeDetails()});
 renderProducts();save();
+
+// HABI FLOATING ADMIN LOGIN
+
+const adminOverlay = document.getElementById("adminOverlay");
+const adminOpen = document.getElementById("adminOpen");
+const adminClose = document.getElementById("adminClose");
+const adminLoginForm = document.getElementById("adminLoginForm");
+const adminMessage = document.getElementById("adminMessage");
+
+function openAdminLogin() {
+  adminOverlay.classList.add("show");
+  adminOverlay.setAttribute("aria-hidden", "false");
+  document.getElementById("adminEmail").focus();
+}
+
+function closeAdminLogin() {
+  adminOverlay.classList.remove("show");
+  adminOverlay.setAttribute("aria-hidden", "true");
+  adminLoginForm.reset();
+  adminMessage.textContent = "";
+}
+
+adminOpen.addEventListener("click", openAdminLogin);
+adminClose.addEventListener("click", closeAdminLogin);
+
+adminOverlay.addEventListener("click", function(event) {
+  if (event.target === adminOverlay) {
+    closeAdminLogin();
+  }
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape" && adminOverlay.classList.contains("show")) {
+    closeAdminLogin();
+  }
+});
+
+adminLoginForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+  adminMessage.textContent =
+    "Admin authentication is not connected yet.";
+});
